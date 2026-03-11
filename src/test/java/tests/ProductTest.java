@@ -1,0 +1,37 @@
+package tests;
+
+import BaseTests.BaseTest;
+import Pages.HomePage;
+import Pages.ProductPage;
+import org.testng.Assert;
+import org.testng.annotations.Test;
+
+public class ProductTest extends BaseTest {
+
+    @Test
+    public void testAddThirdDealToCart() {
+
+        HomePage home = new HomePage(driver);
+        ProductPage product = new ProductPage(driver);
+        home.clickTodaysDeals();
+        product.selectThirdDeal();
+        product.addMinimumQuantity();
+        String cartCount = product.getCartQuantity();
+        Assert.assertEquals(cartCount, "3", "Cart count mismatch!");
+        System.out.println("Test Passed - Cart Count is: " + cartCount);
+    }
+
+    @Test
+    public void testNavigation() {
+
+        HomePage home = new HomePage(driver);
+        ProductPage product = new ProductPage(driver);
+       // home.openLeftNavigation();
+        product.navigateToMobilePhones();
+        String currentUrl = driver.getCurrentUrl();
+        Assert.assertTrue(currentUrl.contains("mobile"),
+                "Navigation to Mobile Phones failed!");
+        System.out.println("Navigation Test Passed");
+        driver.navigate().back();
+    }
+}
