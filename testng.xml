@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true"
+          name="/home/surd/Pictures/Learning_Java_Programs/SeleniumPOMAmazonAssignment">
+        <classes>
+            <class name="tests.AmazonWithLoginTest">
+                <methods>
+                    <include name="login"/>
+                </methods>
+            </class>
+            <class name="tests.AmazonWithoutLoginTest">
+                <methods>
+                    <include name="testAddThirdDealToCart"/>
+                    <include name="testSearchMobiles"/>
+                    <include name="testNavigation"/>
+                </methods>
+            </class>
+
+            <!--Extra code for saparate for pages individual add code-->
+         <!--   <class name="tests.HomePageTest">
+                <methods>
+                    <include name="testSearchMobiles"/>
+                </methods>
+            </class>-->
+           <!-- <class name="tests.ProductTest">
+                <methods>
+                    <include name="testAddThirdDealToCart"/>
+                    <include name="testNavigation"/>
+                </methods>
+            </class>-->
+
+        </classes>
+    </test>
+</suite>
+
